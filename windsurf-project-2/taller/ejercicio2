@@ -1,0 +1,43 @@
+package co.edu.umanizales;
+
+import java.util.Scanner;
+
+public class MayorPrimoPosicion {
+    public static boolean esPrimo(int n) {
+        if (n <= 1) return false;
+        if (n <= 3) return true;
+        if (n % 2 == 0) return false;
+        for (int i = 3; i * i <= n; i += 2) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int[] numeros = new int[10];
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Ingrese el número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+        }
+
+        int mayorPrimo = Integer.MIN_VALUE;
+        int posicion = -1;
+        for (int i = 0; i < 10; i++) {
+            if (esPrimo(numeros[i])) {
+                if (numeros[i] > mayorPrimo) {
+                    mayorPrimo = numeros[i];
+                    posicion = i;
+                }
+            }
+        }
+
+        if (posicion == -1) {
+            System.out.println("No se ingresó ningún número primo.");
+        } else {
+            System.out.println("El mayor número primo es: " + mayorPrimo);
+            System.out.println("Se encuentra en la posición: " + posicion);
+        }
+    }
+}
+}

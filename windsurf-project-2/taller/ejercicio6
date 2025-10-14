@@ -1,0 +1,34 @@
+package co.edu.umanizales;
+
+import java.util.Scanner;
+
+public class PromedioEnteroEnArreglo {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int[] numeros = new int[10];
+        int suma = 0;
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Ingrese el número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+            suma += numeros[i];
+        }
+
+        int promedioEntero = suma / 10; // división entera
+        boolean encontrado = false;
+        int posicion = -1;
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] == promedioEntero) {
+                encontrado = true;
+                posicion = i;
+                break;
+            }
+        }
+
+        System.out.println("Promedio entero: " + promedioEntero);
+        if (encontrado) {
+            System.out.println("El promedio entero se encuentra en la posición: " + posicion);
+        } else {
+            System.out.println("El promedio entero NO se encuentra en el arreglo.");
+        }
+    }
+}

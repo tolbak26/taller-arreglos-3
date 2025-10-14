@@ -1,0 +1,29 @@
+package co.edu.umanizales;
+
+import java.util.Scanner;
+
+public class MostrarEntre1yN {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int[] numeros = new int[10];
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Ingrese el número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+        }
+
+        for (int i = 0; i < 10; i++) {
+            int n = numeros[i];
+            System.out.println("\nValores entre 1 y " + n + ":");
+            if (n >= 1) {
+                for (int k = 1; k <= n; k++) {
+                    System.out.print(k + " ");
+                }
+                System.out.println();
+            } else if (n == 1) {
+                System.out.println("1");
+            } else {
+                System.out.println("No hay enteros entre 1 y " + n + " (n < 1).");
+            }
+        }
+    }
+}

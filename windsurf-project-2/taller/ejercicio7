@@ -1,0 +1,37 @@
+package co.edu.umanizales;
+
+import java.util.Scanner;
+
+public class MayorSumaDigitos {
+    public static int sumaDigitos(int n) {
+        n = Math.abs(n);
+        int suma = 0;
+        while (n > 0) {
+            suma += n % 10;
+            n /= 10;
+        }
+        return suma;
+    }
+
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int[] numeros = new int[10];
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Ingrese el número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+        }
+
+        int mayorSuma = -1;
+        int posicion = -1;
+        for (int i = 0; i < 10; i++) {
+            int sd = sumaDigitos(numeros[i]);
+            if (sd > mayorSuma) {
+                mayorSuma = sd;
+                posicion = i;
+            }
+        }
+
+        System.out.println("La mayor suma de dígitos es: " + mayorSuma);
+        System.out.println("Se encuentra en la posición: " + posicion + " (valor: " + numeros[posicion] + ")");
+    }
+}

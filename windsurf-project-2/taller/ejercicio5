@@ -1,0 +1,27 @@
+package co.edu.umanizales;
+
+import java.util.Scanner;
+
+public class VecesRepetidoMayor {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int[] numeros = new int[10];
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Ingrese el número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+        }
+
+        int mayor = numeros[0];
+        for (int i = 1; i < 10; i++) {
+            if (numeros[i] > mayor) mayor = numeros[i];
+        }
+
+        int cuenta = 0;
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] == mayor) cuenta++;
+        }
+
+        System.out.println("El mayor número es: " + mayor);
+        System.out.println("Se repite " + cuenta + " veces.");
+    }
+}

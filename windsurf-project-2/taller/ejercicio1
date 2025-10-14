@@ -1,0 +1,30 @@
+public class MayorNumero_co_edu_umanizales {
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        int[] numeros = new int[10];  // Arreglo de 10 enteros
+        int mayor, posicion;
+
+        // Leer los 10 números
+        for (int i = 0; i < numeros.length; i++) {
+            System.out.print("Ingrese el número " + (i + 1) + ": ");
+            numeros[i] = entrada.nextInt();
+        }
+
+        // Inicializar mayor con el primer número
+        mayor = numeros[0];
+        posicion = 0;
+
+        // Buscar el mayor y su posición
+        for (int i = 1; i < numeros.length; i++) {
+            if (numeros[i] > mayor) {
+                mayor = numeros[i];
+                posicion = i; // Guardar la posición
+            }
+        }
+
+        // Mostrar resultados
+        System.out.println("\nEl mayor número leído es: " + mayor);
+        System.out.println("Se encuentra en la posición del arreglo: " + posicion);
+    }
+}
